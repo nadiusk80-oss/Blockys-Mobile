@@ -61,6 +61,23 @@ The execution engine, runtime selection and native modules are unchanged.
   `JREUtils` to call it and to show the new `mcn_exit_renderer_switch` string (English and
   Spanish).
 
+## Changes made by this fork (2026-11-29)
+
+- Minecraft 26.3+ on Mali GPUs. `brand.py` generates
+  `utils/GpuCompat.java` and patches `LauncherActivity` so that, before a version is
+  downloaded, the launcher reads the GPU name through `GLInfoUtils` and the selected
+  version id. On a Mali GPU with Minecraft 26.3 or later it:
+  - writes `opengles_mobileglues` into the current profile (installing or updating the
+    renderer that can start at all on that driver), and
+  - shows a dialog that explains the hardware limit (missing Vulkan features and the
+    single SDL window), with "Play anyway", "Cancel" and "System update" actions.
+- `JREUtils` now checks the tail of `latestlog.txt` when the game exits with a non-zero
+  code. If it contains "Device missing capabilities" or "only supports one window", the
+  exit dialog names the driver limit instead of telling the player to press Play again.
+- Driver updates: Mali Vulkan drivers are part of the phone firmware, so the launcher
+  cannot install or update them; the dialog opens the system update screen instead.
+  Adreno devices keep using the bundled Turnip driver.
+
 ## Source code and license
 
 - This repository contains the full fork source, including the branding binary
